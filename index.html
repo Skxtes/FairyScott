@@ -82,9 +82,11 @@ if(window.NodeList&&!NodeList.prototype.forEach)NodeList.prototype.forEach=Array
 var NAMERE;try{NAMERE=new RegExp("^[\\p{L}\\p{N}][\\p{L}\\p{N} '’-]*$","u")}catch(err){NAMERE=/^[A-Za-z\u00C0-\u024F0-9][A-Za-z\u00C0-\u024F0-9 '’-]*$/}
 function $(i){return document.getElementById(i)}
 var pages=['s1','s2','s3','s4','s5','s6'],naam='',cats=["Gezondheidszorg en welzijn", "Onderwijs en kinderopvang", "Horeca en toerisme", "Detailhandel en verkoop", "Bouw en techniek", "Transport en logistiek", "Landbouw, tuinbouw en visserij", "Financiën en verzekeringen", "Informatica en IT", "Overheid en openbaar bestuur", "Juridisch en veiligheid", "Schoonmaak en facilitaire diensten", "Industrie en productie", "Zakelijke dienstverlening en administratie", "Marketing, media en communicatie", "Kunst, cultuur en entertainment", "Sport en recreatie", "Energie en milieu", "Wetenschap en onderzoek", "Vastgoed en makelaardij", "Persoonlijke verzorging en schoonheid", "Defensie en politie", "Zorg voor dieren", "Religie en maatschappelijk werk", "Zelfstandige zonder personeel / anders"],cat='';
-var opts=['Zeer mee eens','Mee eens','Neutraal','Oneens','Zeer oneens'],last=null;try{last=localStorage.getItem('lastTarget')}catch(e){}
-var pool=opts.filter(function(o){return o!==last}),target=pool[Math.floor(Math.random()*pool.length)];try{localStorage.setItem('lastTarget',target)}catch(e){}
-document.getElementById('tq').textContent=target;
+var opts=['Zeer mee eens','Mee eens','Neutraal','Oneens','Zeer oneens'],target='';
+function newTarget(){var last=target;if(!last){try{last=localStorage.getItem('lastTarget')}catch(e){}}
+var pool=opts.filter(function(o){return o!==last});target=pool[Math.floor(Math.random()*pool.length)];try{localStorage.setItem('lastTarget',target)}catch(e){}
+document.getElementById('tq').textContent=target}
+newTarget();
 function show(id){pages.forEach(function(p){$(p).style.display=p===id?'block':'none'});$('fill').style.width=((pages.indexOf(id)+1)/pages.length*100)+'%'}
 function reject(){$('card').style.display='none';$('nope').style.display='block'}
 function marks(name){document.querySelectorAll('input[name='+name+']').forEach(function(r){r.parentNode.classList.toggle('sel',r.checked)})}
@@ -118,7 +120,7 @@ naam='';cat='';['age','n','zoek'].forEach(function(id){$(id).value=''});
 refresh();
 document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false});
 document.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel');o.style.display='flex'});$('none').style.display='none';
-$('nope').style.display='none';$('card').style.display='block';show('s1')});
+newTarget();$('nope').style.display='none';$('card').style.display='block';show('s1')});
 function refresh(){
 var t=function(id,ok){$(id).classList.toggle('off',!ok)};
 t('go1',!!sel('a'));t('go2',!!sel('c'));t('go4',!!$('age').value.trim());t('go5',!!$('n').value.trim());t('go6',!!sel('k'))}
